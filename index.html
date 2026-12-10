@@ -4,12 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#100d0d">
-<meta name="description" content="Two live countdowns for STRANGER THAN HEAVEN: Greek PlayStation Store and worldwide Steam unlock.">
+<meta name="description" content="Live countdowns for STRANGER THAN HEAVEN: Greek PlayStation Store, worldwide Steam unlock and Xbox Series.">
 <meta property="og:title" content="STRANGER THAN HEAVEN — The Countdown">
-<meta property="og:description" content="Two release clocks. One game. Count down with us.">
+<meta property="og:description" content="Release clocks for every platform. One game. Count down with us.">
 <meta property="og:type" content="website">
 <title>STRANGER THAN HEAVEN — The Countdown</title>
 <style>
+
+@font-face {
+  font-family:"Edo SZ";
+  src:url("fonts/edosz.woff2") format("woff2"),
+      url("fonts/edosz.ttf") format("truetype");
+  font-weight:normal; font-style:normal; font-display:swap;
+}
+
 :root {
   color-scheme: dark;
   --bg:#100d0d; --panel:rgba(28,22,20,.88); --line:rgba(211,157,111,.32);
@@ -25,6 +33,14 @@ body {
     linear-gradient(145deg,#100d0d,#17100e 55%,#0b0a0a);
   font-family:Georgia,"Times New Roman",serif;
 }
+
+body:after {
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.33;
+  background:
+    linear-gradient(to bottom, rgba(16,13,13,.25), rgba(16,13,13,.9)),
+    url("https://cms-assets.xboxservices.com/assets/87/90/8790abc5-b82e-48f5-97ae-da40d341a723.jpg?n=024203940233_GLP-Page-Hero-1084_1920x1080_02.jpg")
+    center / cover no-repeat;
+}
 body:before {
   content:""; position:fixed; inset:0; pointer-events:none; opacity:.13;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E");
@@ -37,23 +53,64 @@ main { width:min(940px,100%); margin:auto; padding:48px 22px 30px; position:rela
 .kicker { color:var(--gold); font-size:11px }
 h1 {
   margin:20px 0 12px; font-size:clamp(43px,9vw,88px); line-height:.9;
-  letter-spacing:-.055em; font-weight:normal; text-shadow:0 5px 35px #000;
+  letter-spacing:.01em; font-weight:normal; text-shadow:0 5px 35px #000;
+  font-family:"Edo SZ",Georgia,"Times New Roman",serif;
 }
 .sub { color:var(--muted); font-size:11px; line-height:1.8 }
 .rule { width:95px; height:1px; margin:26px auto; background:var(--gold); opacity:.7 }
 .intro { color:#d0c0b4; font-size:16px; line-height:1.6 }
-.cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; margin:25px 0 }
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:17px;
+}
 .card {
   padding:25px 20px 22px; background:var(--panel); border:1px solid var(--line);
   border-radius:5px; box-shadow:0 18px 60px rgba(0,0,0,.22); backdrop-filter:blur(8px);
 }
-.card-head { display:flex; justify-content:space-between; align-items:center; gap:10px }
+
+.card-head {display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    height: 30px;
+    white-space: nowrap; }
 .eyebrow { color:var(--gold); font-size:10px }
 .pill { border:1px solid var(--line); color:#d8b18f; padding:6px 8px; border-radius:2px; font:9px Arial,sans-serif; letter-spacing:.12em; white-space:nowrap }
-h2 { font-size:25px; font-weight:normal; margin:16px 0 5px }
-.when { color:var(--muted); font:12px/1.6 Arial,sans-serif; min-height:38px }
-.timer { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin:24px 0 17px }
-.unit { min-width:0; padding:13px 3px 11px; text-align:center; background:#171211; border:1px solid rgba(211,157,111,.17); border-radius:3px }
+h2 { font-size: 25px;
+    font-weight: normal;
+    line-height: 1.15;
+    height: 58px;
+    margin: 16px 0 5px;}
+.when {
+    color: var(--muted);
+    font: 12px/1.6 Arial, sans-serif;
+    height: 40px;
+    overflow: hidden;
+}
+
+.timer {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    height: 84px;
+    margin: 24px 0 17px;
+}
+
+.unit {
+    min-width: 0;
+    height: 84px;
+    padding: 13px 3px 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: #171211;
+    border: 1px solid rgba(211,157,111,.17);
+    border-radius: 3px;
+}
 .num { font:700 clamp(25px,4vw,39px)/1 Arial,sans-serif; color:var(--gold); font-variant-numeric:tabular-nums; letter-spacing:-.04em }
 .label { color:#aa998d; font-size:8px; margin-top:9px; letter-spacing:.13em }
 .status { min-height:36px; color:#d5c4b8; font:12px/1.5 Arial,sans-serif; text-align:center }
@@ -79,6 +136,7 @@ button:hover,.linkbtn:hover { filter:brightness(1.18) }
 @media(prefers-reduced-motion:no-preference) {
   .card { animation:rise .7s both }
   .card:nth-child(2) { animation-delay:.12s }
+  .card:nth-child(3) { animation-delay:.24s }
   @keyframes rise { from { opacity:0; transform:translateY(12px) } to { opacity:1; transform:translateY(0) } }
 }
 </style>
@@ -87,8 +145,8 @@ button:hover,.linkbtn:hover { filter:brightness(1.18) }
 <main>
   <header class="hero">
     <div class="kicker">RGG STUDIO · SEGA</div>
-    <h1>STRANGER<br>THAN HEAVEN</h1>
-    <div class="sub">TWO RELEASE CLOCKS · ONE COUNTDOWN</div>
+    <h1><i>STRANGER<br>THAN HEAVEN</i></h1>
+    <div class="sub">THREE RELEASE CLOCKS · ONE COUNTDOWN</div>
     <div class="rule"></div>
     <p class="intro">The wait is almost over.<br>Choose your platform. Watch the seconds disappear.</p>
   </header>
@@ -100,13 +158,12 @@ button:hover,.linkbtn:hover { filter:brightness(1.18) }
         <span class="pill">PLAYSTATION 5</span>
       </div>
       <h2>Greek PlayStation Store</h2>
-      <div class="when">15 January 2027 · midnight in Greece<br>14 January · 22:00 UTC+2</div>
+      <div class="when">15 January 2027 · midnight in Greece<br></div>
       <div class="timer" data-clock="ps">
         <div class="unit"><div class="num" data-part="days">--</div><div class="label">Days</div></div>
         <div class="unit"><div class="num" data-part="hours">--</div><div class="label">Hours</div></div>
         <div class="unit"><div class="num" data-part="minutes">--</div><div class="label">Minutes</div></div>
-        <div class="unit"><div class="num" data-part="seconds">--</div><div class="label">Seconds</div></div>
-      </div>
+        <div class="unit"><div class="num" data-part="seconds">--</div><div class="label">Seconds</div></div></div>
       <div class="status" id="ps-status" aria-live="polite">Counting down to the Greek store unlock.</div>
       <div class="local" id="ps-local"></div>
     </article>
@@ -122,10 +179,25 @@ button:hover,.linkbtn:hover { filter:brightness(1.18) }
         <div class="unit"><div class="num" data-part="days">--</div><div class="label">Days</div></div>
         <div class="unit"><div class="num" data-part="hours">--</div><div class="label">Hours</div></div>
         <div class="unit"><div class="num" data-part="minutes">--</div><div class="label">Minutes</div></div>
-        <div class="unit"><div class="num" data-part="seconds">--</div><div class="label">Seconds</div></div>
-      </div>
+        <div class="unit"><div class="num" data-part="seconds">--</div><div class="label">Seconds</div></div></div>
       <div class="status" id="steam-status" aria-live="polite">Counting down to the worldwide Steam unlock.</div>
       <div class="local" id="steam-local"></div>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <span class="eyebrow">Xbox release</span>
+        <span class="pill">XBOX SERIES X|S</span>
+      </div>
+      <h2>Xbox Store Unlock</h2>
+      <div class="when">15 January 2027 · 05:00 UTC<br>07:00 in Greece (EET)</div>
+      <div class="timer" data-clock="xbox">
+        <div class="unit"><div class="num" data-part="days">--</div><div class="label">Days</div></div>
+        <div class="unit"><div class="num" data-part="hours">--</div><div class="label">Hours</div></div>
+        <div class="unit"><div class="num" data-part="minutes">--</div><div class="label">Minutes</div></div>
+        <div class="unit"><div class="num" data-part="seconds">--</div><div class="label">Seconds</div></div>
+      </div>
+      <div class="status" id="xbox-status" aria-live="polite">Counting down to the Xbox store unlock.</div>
+      <div class="local" id="xbox-local"></div>
     </article>
   </section>
 
@@ -136,7 +208,7 @@ button:hover,.linkbtn:hover { filter:brightness(1.18) }
   </div>
 
   <p class="note">
-    Times are displayed in your device's local timezone. The PlayStation timer targets the Greek PlayStation Store listing; the Steam timer targets the worldwide Steam unlock. Store timings can change, so check your platform's listing near launch.
+    Times are displayed in your device's local timezone. The PlayStation timer targets the Greek PlayStation Store listing; the Steam and Xbox timers target their worldwide unlocks. Store timings can change, so check your platform's listing near launch.
   </p>
 
   <footer class="footer">
@@ -144,12 +216,14 @@ button:hover,.linkbtn:hover { filter:brightness(1.18) }
     <a href="https://store.steampowered.com/app/4260840/STRANGER_THAN_HEAVEN/" target="_blank" rel="noopener">Steam</a>
     &nbsp;·&nbsp;
     <a href="https://www.playstation.com/en-gr/games/stranger-than-heaven/" target="_blank" rel="noopener">PlayStation</a>
+    ·
+    <a href="https://www.xbox.com/en-US/games/stranger-than-heaven"target="_blank" rel="noopener">Xbox</a>
   </footer>
 </main>
 <script>
 "use strict";
 
-// Fixed instants: PS Store Greece midnight (EET), and Steam's global UTC unlock.
+// Fixed instants: PS Store Greece midnight (EET), Steam's global UTC unlock, Xbox unlock.
 const RELEASES = {
   ps: {
     at: Date.parse("2027-01-14T22:00:00+02:00"),
@@ -160,6 +234,11 @@ const RELEASES = {
     at: Date.parse("2027-01-15T05:00:00Z"),
     status: document.getElementById("steam-status"),
     local: document.getElementById("steam-local")
+  },
+  xbox: {
+    at: Date.parse("2027-01-15T05:00:00Z"), // verify against the Xbox store listing
+    status: document.getElementById("xbox-status"),
+    local: document.getElementById("xbox-local")
   }
 };
 
@@ -202,8 +281,7 @@ setInterval(tick, 1000);
 
 const shareData = {
   title: "STRANGER THAN HEAVEN — The Countdown",
-  text: "Two release clocks. One game. Count down to STRANGER THAN HEAVEN with me."
-};
+  text: "Release clocks for every platform. Count down to STRANGER THAN HEAVEN with me."};
 
 document.getElementById("share").addEventListener("click", async () => {
   const data = {...shareData, url: location.href};
